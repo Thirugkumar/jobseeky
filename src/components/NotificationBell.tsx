@@ -120,7 +120,7 @@ export function NotificationBell() {
               Push notifications on this device:{" "}
               <strong className={pushOn ? "text-ok" : "text-ink"}>{pushOn === null ? "…" : pushOn ? "On" : "Off"}</strong>
             </span>
-            <span className="font-medium text-primary">Settings →</span>
+            <span className="font-medium text-primary-ink">Settings →</span>
           </Link>
         </div>
       )}

@@ -5,7 +5,7 @@ export function Credit({ className = "" }: { className?: string }) {
   return (
     <p className={`text-center text-xs text-ink-2 ${className}`}>
       JobSeeky · Built by{" "}
-      <a href={PORTFOLIO_URL} target="_blank" rel="noopener" className="font-medium text-primary hover:underline">
+      <a href={PORTFOLIO_URL} target="_blank" rel="noopener" className="font-medium text-primary-ink hover:underline">
         {CREATOR_NAME}
       </a>{" "}
       ·{" "}

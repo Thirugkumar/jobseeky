@@ -75,7 +75,7 @@ export function DailyColumns({ rows, target }: { rows: DayRow[]; target: number 
                     marginInline: 1,
                   }}
                 />
-                <div className="pointer-events-none absolute inset-0 rounded-sm group-focus-visible:outline-2 group-focus-visible:outline-primary" />
+                <div className="pointer-events-none absolute inset-0 rounded-sm group-focus-visible:outline-2 group-focus-visible:outline-primary-ink" />
               </div>
             ))}
           </div>

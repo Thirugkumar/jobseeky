@@ -257,7 +257,7 @@ export function ApplicationForm({
 
       {error && <Notice tone="error">{error}</Notice>}
 
-      <div className="sticky bottom-16 z-10 -mx-4 flex gap-2 border-t border-line bg-page/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+      <div className="sticky bottom-[88px] z-10 -mx-4 flex gap-2 border-t border-line bg-page/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
         <Button type="submit" variant="primary" disabled={busy} className="flex-1 md:flex-none">
           {busy ? "Saving…" : submitLabel}
         </Button>

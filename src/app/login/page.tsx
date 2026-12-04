@@ -62,7 +62,7 @@ export default function LoginPage() {
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
           <LogoMark size={56} />
           <h1 className="text-2xl font-semibold tracking-tight">
-            Job<span className="text-primary">Seeky</span>
+            Job<span className="text-primary-ink">Seeky</span>
           </h1>
           <p className="text-sm text-ink-2">Track every application. Land the job.</p>
         </div>
@@ -90,7 +90,7 @@ export default function LoginPage() {
           {mode === "signin" ? "First time here? " : "Already have an account? "}
           <button
             type="button"
-            className="font-medium text-primary hover:underline"
+            className="font-medium text-primary-ink hover:underline"
             onClick={() => {
               setMode(mode === "signin" ? "signup" : "signin");
               setError(null);

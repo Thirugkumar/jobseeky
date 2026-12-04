@@ -301,7 +301,7 @@ export default function FromEmailPage() {
             );
           })}
 
-          <div className="sticky bottom-16 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-line bg-page/95 px-4 py-3 backdrop-blur md:bottom-0">
+          <div className="sticky bottom-[88px] z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-line bg-page/95 px-4 py-3 backdrop-blur md:bottom-0">
             <Button variant="primary" onClick={saveAll} disabled={saving || included.length === 0 || invalid.length > 0}>
               {saving ? "Saving…" : `Save ${included.length} application${included.length === 1 ? "" : "s"}`}
             </Button>

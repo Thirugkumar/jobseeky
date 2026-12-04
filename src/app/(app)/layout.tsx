@@ -9,7 +9,7 @@ import { BottomTabs, BottomTabsView, TopLinks, TopLinksView } from "@/components
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <DataProvider>
-      <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur">
+      <header className="brand-bar sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
           <Link href="/" aria-label="JobSeeky home">
             <Logo />
@@ -21,7 +21,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <NotificationBell />
             <Link
               href="/applications/new"
-              className="inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-white hover:bg-primary-hover"
+              className="inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-semibold text-on-primary hover:bg-primary-hover"
             >
               + Add job
             </Link>
@@ -29,7 +29,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 pb-6 pt-6">{children}</main>
-      <footer className="mx-auto max-w-6xl border-t border-line px-4 pb-24 pt-4 md:pb-6">
+      <footer className="mx-auto max-w-6xl border-t border-line px-4 pb-28 pt-4 md:pb-6">
         <Credit />
       </footer>
       <Suspense fallback={<BottomTabsView pathname={null} />}>

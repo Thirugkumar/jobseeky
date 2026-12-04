@@ -18,9 +18,9 @@ export function Button({ variant = "secondary", size = "md", className, ...props
     <button
       {...props}
       className={cx(
-        "inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-ink",
         size === "sm" ? "h-8 px-3 text-sm" : "h-10 px-4 text-sm",
-        variant === "primary" && "bg-primary text-white hover:bg-primary-hover",
+        variant === "primary" && "bg-primary text-on-primary font-semibold hover:bg-primary-hover",
         variant === "secondary" && "border border-line bg-surface text-ink hover:bg-surface-2",
         variant === "ghost" && "text-ink-2 hover:bg-surface-2 hover:text-ink",
         variant === "danger" && "border border-line bg-surface text-bad hover:bg-surface-2",
@@ -33,7 +33,7 @@ export function Button({ variant = "secondary", size = "md", className, ...props
 // ---------------- Form fields ----------------
 
 const inputBase =
-  "w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-2/70 focus:outline-2 focus:outline-primary focus:-outline-offset-1";
+  "w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-2/70 focus:outline-2 focus:outline-primary-ink focus:-outline-offset-1";
 
 export function Field({
   label,

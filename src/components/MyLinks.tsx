@@ -56,7 +56,7 @@ export function MyLinks({ compact = false }: { compact?: boolean }) {
         <h2 className="text-sm font-semibold">My links</h2>
         <div className="flex items-center gap-2">
           {links.length > 1 && <CopyButton text={all} label="all links" />}
-          <Link href="/settings" className="text-xs text-primary hover:underline">
+          <Link href="/settings" className="text-xs text-primary-ink hover:underline">
             Edit
           </Link>
         </div>
@@ -66,9 +66,9 @@ export function MyLinks({ compact = false }: { compact?: boolean }) {
           <li key={l.label} className="flex items-center gap-2">
             <span className="w-20 shrink-0 text-xs text-ink-2">
               {l.label}
-              {l.primary && <span className="ml-1 rounded bg-primary px-1 py-px text-[10px] font-medium text-white">Primary</span>}
+              {l.primary && <span className="ml-1 rounded bg-primary px-1 py-px text-[10px] font-semibold text-on-primary">Primary</span>}
             </span>
-            <a href={l.url} target="_blank" rel="noopener noreferrer" className={cx("min-w-0 flex-1 truncate text-sm hover:underline", l.primary ? "font-medium text-primary" : "text-ink")}>
+            <a href={l.url} target="_blank" rel="noopener noreferrer" className={cx("min-w-0 flex-1 truncate text-sm hover:underline", l.primary ? "font-medium text-primary-ink" : "text-ink")}>
               {pretty(l.url)}
             </a>
             <CopyButton text={l.url} label={l.label} />

@@ -2,40 +2,68 @@
 
 :root {
   color-scheme: light;
-  --page: #f5f6f8;
+  /* Brand: Saffron Gold #FCA311 + Midnight Navy #14213D */
+  --gold: #fca311;
+  --navy: #14213d;
+  --page: #f4f6fa;
   --surface: #ffffff;
-  --surface-2: #f3f4f6;
-  --ink: #191919;
-  --ink-2: #5f5f5f;
-  --line: #e4e4e7;
-  --axis: #c2c2c2;
-  --primary: #1b64be; /* buttons & links: white text passes contrast */
-  --primary-hover: #1757ac;
-  --series-1: #257de0; /* chart bars */
-  --series-1-muted: #b6d5f8;
+  --surface-2: #eef1f6;
+  --ink: #14213d;
+  --ink-2: #55607a;
+  --line: #dfe3eb;
+  --axis: #b9c0ce;
+  --primary: var(--gold); /* button background */
+  --primary-hover: #e8920a;
+  --on-primary: var(--navy); /* text on gold: 7.9:1 */
+  --primary-ink: #9a5a00; /* gold as text on white (links): 5.5:1 */
+  --series-1: #2b3f6b; /* chart bars: navy, 10:1 on white */
+  --series-1-muted: #c5cbd8;
   --ok: #006c10;
   --warn-ink: #8a5300;
   --bad: #c42d2e;
+  /* phone bottom bar (navy in both modes) */
+  --nav-bg: var(--navy);
+  --nav-border: rgba(255, 255, 255, 0.08);
+  --nav-ink: #a7b0c4;
+  --glow: var(--gold);
+  --glow-ink: var(--gold);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0b0b0b;
-    --surface: #191919;
-    --surface-2: #232323;
-    --ink: #efefef;
-    --ink-2: #a3a3a3;
-    --line: #303030;
-    --axis: #474747;
-    --primary: #2f7fdc;
-    --primary-hover: #338ced;
-    --series-1: #338ced;
-    --series-1-muted: #1d3f66;
+    --page: #0b1426;
+    --surface: #14213d;
+    --surface-2: #1b2b4d;
+    --ink: #eef1f7;
+    --ink-2: #a7b0c4;
+    --line: #283a60;
+    --axis: #3d5180;
+    --primary: var(--gold);
+    --primary-hover: #ffb43d;
+    --on-primary: var(--navy);
+    --primary-ink: var(--gold); /* 7.9:1 on navy */
+    --series-1: var(--gold);
+    --series-1-muted: #4a4128;
     --ok: #53c556;
     --warn-ink: #f2b84b;
     --bad: #f07778;
+    --nav-bg: #1b2b4d;
+    --nav-border: rgba(255, 255, 255, 0.1);
   }
+}
+
+/* Navy top header in both modes: the colours inside it switch to light-on-navy */
+.brand-bar {
+  color-scheme: dark;
+  --surface: var(--navy);
+  --surface-2: #22355f;
+  --ink: #f1f3f8;
+  --ink-2: #b4bccd;
+  --line: rgba(255, 255, 255, 0.1);
+  --primary-ink: var(--gold);
+  --bad: #f07778;
+  --ok: #53c556;
 }
 
 @theme inline {
@@ -47,6 +75,8 @@
   --color-line: var(--line);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-ink: var(--primary-ink);
   --color-series: var(--series-1);
   --color-ok: var(--ok);
   --color-warn-ink: var(--warn-ink);
