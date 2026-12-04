@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Job Tracker",
-    short_name: "Jobs",
+    name: "JobSeeky",
+    short_name: "JobSeeky",
     description: "Track job applications, interviews and daily progress.",
     start_url: "/",
     display: "standalone",

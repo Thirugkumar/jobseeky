@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Job Tracker",
+  title: "JobSeeky",
   description: "Track job applications, interviews and daily progress.",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };

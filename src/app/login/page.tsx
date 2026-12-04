@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { SetupNeeded } from "@/components/DataProvider";
+import { LogoMark } from "@/components/Logo";
+import { Credit } from "@/components/Credit";
 import { Button, Field, Notice, TextInput } from "@/components/ui";
 
 export default function LoginPage() {
@@ -55,11 +57,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center p-4">
+    <div className="flex min-h-dvh flex-col items-center justify-center p-4">
       <div className="w-full max-w-sm rounded-xl border border-line bg-surface p-6">
-        <div className="mb-6 flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">JT</span>
-          <h1 className="text-lg font-semibold">Job Tracker</h1>
+        <div className="mb-6 flex flex-col items-center gap-3 text-center">
+          <LogoMark size={56} />
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Job<span className="text-primary">Seeky</span>
+          </h1>
+          <p className="text-sm text-ink-2">Track every application. Land the job.</p>
         </div>
         <form onSubmit={submit} className="flex flex-col gap-4">
           <Field label="Email">
@@ -96,6 +101,7 @@ export default function LoginPage() {
           </button>
         </p>
       </div>
+      <Credit className="mt-6" />
     </div>
   );
 }

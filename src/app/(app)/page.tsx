@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useData } from "@/components/DataProvider";
 import { BarList, DailyColumns } from "@/components/charts";
+import { MyLinks } from "@/components/MyLinks";
 import { Button, Card, Empty, Notice, StatusBadge, cx } from "@/components/ui";
 import {
   breakdownBy,
@@ -137,6 +138,8 @@ export default function DashboardPage() {
         <Tile label="Interview rate" value={percent(s.interviewRate)} note={`${s.interviewed} reached interview`} />
         <Tile label="Offers" value={s.offers} />
       </div>
+
+      <MyLinks />
 
       {/* To-do */}
       <div className="grid gap-4 lg:grid-cols-2">

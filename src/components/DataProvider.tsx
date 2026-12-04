@@ -7,6 +7,7 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { todayStr } from "@/lib/dates";
 import {
   DEFAULT_SETTINGS,
+  normalizeSettings,
   type Application,
   type ApplicationInput,
   type DailyLog,
@@ -118,13 +119,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
         fetchAll<Application>("applications", "applied_date"),
         fetchAll<Interview>("interviews", "interview_date"),
         fetchAll<DailyLog>("daily_logs", "log_date"),
-        supabase().from("settings").select("daily_target, stale_days").limit(1),
+        supabase().from("settings").select("*").limit(1),
       ]);
       setApplications(apps);
       setInterviews(ivs);
       setDailyLogs(logs);
-      const s = check(settingsRows) as Settings[];
-      setSettings(s[0] ? { ...DEFAULT_SETTINGS, ...s[0] } : DEFAULT_SETTINGS);
+      const s = check(settingsRows) as Partial<Settings>[];
+      setSettings(normalizeSettings(s[0]));
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(
@@ -214,13 +215,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const saveSettings = useCallback(
     async (patch: Partial<Settings>) => {
-      const next = { ...settings, ...patch };
-      check(
-        await supabase()
-          .from("settings")
-          .upsert({ user_id: user!.id, ...next }, { onConflict: "user_id" }),
-      );
-      setSettings(next);
+      // Only send the changed fields, so older databases without the link columns still save the goals.
+      const res = await supabase()
+        .from("settings")
+        .upsert({ user_id: user!.id, ...patch }, { onConflict: "user_id" });
+      if (res.error && /portfolio_url|linkedin_url|github_url/.test(res.error.message)) {
+        throw new Error("Your database needs the new link columns. Run the “My links” SQL from the README in the Supabase SQL Editor, then try again.");
+      }
+      check(res);
+      setSettings(normalizeSettings({ ...settings, ...patch }));
     },
     [settings, user],
   );

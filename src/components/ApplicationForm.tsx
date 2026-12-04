@@ -166,8 +166,8 @@ export function ApplicationForm({
       </div>
 
       {duplicate && (
-        <Notice>
-          You already have <strong>{duplicate.company}</strong>
+        <Notice tone="error">
+          ⚠ You already have <strong>{duplicate.company}</strong>
           {duplicate.position ? ` – ${duplicate.position}` : ""} ({duplicate.status}
           {duplicate.applied_date ? `, applied ${duplicate.applied_date}` : ""}). Save anyway if this is a different job.
         </Notice>

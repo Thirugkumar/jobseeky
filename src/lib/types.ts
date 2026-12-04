@@ -1,3 +1,5 @@
+import { PORTFOLIO_URL } from "./site";
+
 export type Application = {
   id: string;
   applied_date: string | null; // YYYY-MM-DD
@@ -62,9 +64,30 @@ export type DailyLog = {
 export type Settings = {
   daily_target: number;
   stale_days: number;
+  /** Your links, to copy into job application forms. Portfolio is the primary one. */
+  portfolio_url: string | null;
+  linkedin_url: string | null;
+  github_url: string | null;
 };
 
-export const DEFAULT_SETTINGS: Settings = { daily_target: 10, stale_days: 14 };
+export const DEFAULT_SETTINGS: Settings = {
+  daily_target: 10,
+  stale_days: 14,
+  portfolio_url: PORTFOLIO_URL,
+  linkedin_url: null,
+  github_url: null,
+};
+
+/** Merge a settings row from the database with the defaults (empty values keep the default portfolio). */
+export function normalizeSettings(row: Partial<Settings> | undefined): Settings {
+  return {
+    daily_target: row?.daily_target ?? DEFAULT_SETTINGS.daily_target,
+    stale_days: row?.stale_days ?? DEFAULT_SETTINGS.stale_days,
+    portfolio_url: row?.portfolio_url || DEFAULT_SETTINGS.portfolio_url,
+    linkedin_url: row?.linkedin_url || null,
+    github_url: row?.github_url || null,
+  };
+}
 
 // ---- Dropdown lists (same as the Excel tracker, plus a few extras) ----
 

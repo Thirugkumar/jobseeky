@@ -1,4 +1,4 @@
-# Job Tracker
+# JobSeeky
 
 A small web app to track your job applications, interviews and daily progress.
 It works on your laptop and your phone, and the data is saved in a free online database.
@@ -23,7 +23,7 @@ It works on your laptop and your phone, and the data is saved in a free online d
 
 1. Go to <https://supabase.com> and sign up. Signing in with GitHub or Google is fine.
 2. Click **New project**.
-   - Name: `job-tracker`
+   - Name: `jobseeky`
    - Database password: click **Generate** and save it somewhere safe.
    - Region: **South Asia (Mumbai)** or **Southeast Asia (Singapore)**, the closest to Sri Lanka.
    - Click **Create new project** and wait about 1 minute.
@@ -57,20 +57,20 @@ It works on your laptop and your phone, and the data is saved in a free online d
 
 **Option A: with GitHub (recommended, because it updates automatically)**
 
-1. Create a **private** repository on <https://github.com/new>, for example `job-tracker`.
+1. Create a **private** repository on <https://github.com/new>, for example `jobseeky`.
 2. In this folder run:
    ```
    git add -A
    git commit -m "Job tracker"
    git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/job-tracker.git
+   git remote add origin https://github.com/YOUR-USERNAME/jobseeky.git
    git push -u origin main
    ```
-3. Go to <https://vercel.com>, sign up with GitHub, click **Add New → Project**, and import `job-tracker`.
+3. Go to <https://vercel.com>, sign up with GitHub, click **Add New → Project**, and import `jobseeky`.
 4. Before you click Deploy, open **Environment Variables** and add both:
    - `NEXT_PUBLIC_SUPABASE_URL` = your Project URL
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = your publishable key
-5. Click **Deploy**. After about a minute you get a link like `https://job-tracker-xxxx.vercel.app`.
+5. Click **Deploy**. After about a minute you get a link like `https://jobseeky.vercel.app` (or `jobseeky-xxxx.vercel.app` if the name is taken).
 
 **Option B: with the Vercel command line, without GitHub**
 
@@ -92,6 +92,16 @@ npx vercel --prod
 
 Open the app, go to **Settings** → **Import from Excel**, and choose `Job_Application_Tracker.xlsx`.
 If you import the same file twice, rows that are already in the app are skipped.
+
+### Already set up before "My links" was added?
+
+Run this once in the Supabase **SQL Editor**, so your portfolio, LinkedIn and GitHub links can be saved:
+
+```sql
+alter table public.settings add column if not exists portfolio_url text;
+alter table public.settings add column if not exists linkedin_url  text;
+alter table public.settings add column if not exists github_url    text;
+```
 
 ### Put it on your phone's home screen
 

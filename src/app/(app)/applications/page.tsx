@@ -67,6 +67,9 @@ export default function ApplicationsPage() {
             <Button onClick={() => exportWorkbook(applications, interviews, dailyLogs, today)} disabled={!applications.length}>
               Export Excel
             </Button>
+            <Link href="/applications/from-email" className="inline-flex h-10 items-center rounded-lg border border-line bg-surface px-4 text-sm font-medium hover:bg-surface-2">
+              📄 From email PDF
+            </Link>
             <Link href="/applications/new" className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover">
               + Add job
             </Link>

@@ -183,7 +183,7 @@ export function exportWorkbook(apps: Application[], interviews: Interview[], log
   const sortedLogs = [...logs].sort((a, b) => b.log_date.localeCompare(a.log_date));
   XLSX.utils.book_append_sheet(wb, buildSheet(logCols, sortedLogs), "Daily Progress");
 
-  XLSX.writeFile(wb, `Job_Tracker_${fileDate}.xlsx`, { compression: true });
+  XLSX.writeFile(wb, `JobSeeky_${fileDate}.xlsx`, { compression: true });
 }
 
 // ---------------------------------------------------------------

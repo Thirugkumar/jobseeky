@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { DataProvider } from "@/components/DataProvider";
+import { Logo } from "@/components/Logo";
+import { Credit } from "@/components/Credit";
 import { BottomTabs, BottomTabsView, TopLinks, TopLinksView } from "@/components/Nav";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -8,9 +10,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <DataProvider>
       <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-ink">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white">JT</span>
-            Job Tracker
+          <Link href="/" aria-label="JobSeeky home">
+            <Logo />
           </Link>
           <Suspense fallback={<TopLinksView pathname={null} />}>
             <TopLinks />
@@ -23,7 +24,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 md:pb-12">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 pb-6 pt-6">{children}</main>
+      <footer className="mx-auto max-w-6xl border-t border-line px-4 pb-24 pt-4 md:pb-6">
+        <Credit />
+      </footer>
       <Suspense fallback={<BottomTabsView pathname={null} />}>
         <BottomTabs />
       </Suspense>

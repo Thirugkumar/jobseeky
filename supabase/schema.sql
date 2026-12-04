@@ -1,4 +1,4 @@
--- Job Tracker database schema
+-- JobSeeky database schema
 -- Run this once in Supabase: Dashboard -> SQL Editor -> New query -> paste -> Run.
 -- Every table has Row Level Security, so each signed-in user only sees their own rows.
 
@@ -98,8 +98,16 @@ create table if not exists public.settings (
   user_id         uuid primary key default auth.uid() references auth.users (id) on delete cascade,
   daily_target    integer not null default 10,
   stale_days      integer not null default 14,   -- after this many days with no reply, suggest "No Response"
+  portfolio_url   text,                          -- your links, to copy into job forms (portfolio = primary)
+  linkedin_url    text,
+  github_url      text,
   updated_at      timestamptz not null default now()
 );
+
+-- For databases created before the links were added:
+alter table public.settings add column if not exists portfolio_url text;
+alter table public.settings add column if not exists linkedin_url  text;
+alter table public.settings add column if not exists github_url    text;
 
 -- ---------------------------------------------------------------
 -- Keep updated_at fresh
@@ -159,3 +167,12 @@ create policy "own settings" on public.settings
   for all to authenticated
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
+
+-- ---------------------------------------------------------------
+-- Table permissions for signed-in users (newer Supabase projects
+-- do not grant these automatically). Visitors who are not signed in get nothing.
+-- ---------------------------------------------------------------
+grant usage on schema public to authenticated;
+grant select, insert, update, delete
+  on public.applications, public.interviews, public.daily_logs, public.settings
+  to authenticated;

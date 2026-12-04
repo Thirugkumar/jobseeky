@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useData } from "@/components/DataProvider";
 import { Button, Card, Field, Notice, PageHeader, TextInput } from "@/components/ui";
 import { exportWorkbook, parseWorkbook, type ImportResult } from "@/lib/excel";
+import { PORTFOLIO_URL } from "@/lib/site";
 
 type Msg = { tone: "ok" | "error"; text: string } | null;
 
@@ -37,6 +38,49 @@ function GoalsForm({ onMessage }: { onMessage: (m: Msg) => void }) {
       <Button type="submit" variant="primary">
         Save
       </Button>
+    </form>
+  );
+}
+
+/** Your links for job applications. Portfolio is the primary one. */
+function LinksForm({ onMessage }: { onMessage: (m: Msg) => void }) {
+  const { settings, saveSettings } = useData();
+  const [portfolio, setPortfolio] = useState(settings.portfolio_url ?? "");
+  const [linkedin, setLinkedin] = useState(settings.linkedin_url ?? "");
+  const [github, setGithub] = useState(settings.github_url ?? "");
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      await saveSettings({
+        portfolio_url: portfolio.trim() || null,
+        linkedin_url: linkedin.trim() || null,
+        github_url: github.trim() || null,
+      });
+      onMessage({ tone: "ok", text: "Links saved." });
+    } catch (err) {
+      onMessage({ tone: "error", text: err instanceof Error ? err.message : String(err) });
+    }
+  }
+
+  return (
+    <form onSubmit={save} className="grid gap-4">
+      <Field label="Portfolio (primary)" hint="Shown first, with a copy button on the dashboard and the Add job page.">
+        <TextInput type="url" placeholder={PORTFOLIO_URL} value={portfolio} onChange={(e) => setPortfolio(e.target.value)} />
+      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="LinkedIn">
+          <TextInput type="url" placeholder="https://www.linkedin.com/in/your-name" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} />
+        </Field>
+        <Field label="GitHub">
+          <TextInput type="url" placeholder="https://github.com/your-name" value={github} onChange={(e) => setGithub(e.target.value)} />
+        </Field>
+      </div>
+      <div>
+        <Button type="submit" variant="primary">
+          Save links
+        </Button>
+      </div>
     </form>
   );
 }
@@ -83,6 +127,10 @@ export default function SettingsPage() {
 
       <Card title="Goals">
         <GoalsForm key={`${settings.daily_target}-${settings.stale_days}`} onMessage={setMsg} />
+      </Card>
+
+      <Card title="My links">
+        <LinksForm key={`${settings.portfolio_url}|${settings.linkedin_url}|${settings.github_url}`} onMessage={setMsg} />
       </Card>
 
       <Card title="Import from Excel">
