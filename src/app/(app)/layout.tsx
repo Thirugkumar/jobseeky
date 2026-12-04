@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DataProvider } from "@/components/DataProvider";
 import { Logo } from "@/components/Logo";
 import { Credit } from "@/components/Credit";
+import { NotificationBell } from "@/components/NotificationBell";
 import { BottomTabs, BottomTabsView, TopLinks, TopLinksView } from "@/components/Nav";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -16,12 +17,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <Suspense fallback={<TopLinksView pathname={null} />}>
             <TopLinks />
           </Suspense>
-          <Link
-            href="/applications/new"
-            className="inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-white hover:bg-primary-hover"
-          >
-            + Add job
-          </Link>
+          <div className="flex items-center gap-2">
+            <NotificationBell />
+            <Link
+              href="/applications/new"
+              className="inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-white hover:bg-primary-hover"
+            >
+              + Add job
+            </Link>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 pb-6 pt-6">{children}</main>

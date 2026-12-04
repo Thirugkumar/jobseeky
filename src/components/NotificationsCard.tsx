@@ -57,7 +57,7 @@ export function NotificationsCard() {
   );
 
   return (
-    <Card title="Notifications">
+    <Card title="Notifications" id="notifications">
       <div className="flex flex-col gap-4">
         {state === "checking" && <p className="text-sm text-ink-2">Checking this device…</p>}
 

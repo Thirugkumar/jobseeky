@@ -102,9 +102,9 @@ export function ComboInput({
 
 // ---------------- Layout pieces ----------------
 
-export function Card({ title, action, children, className }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
+export function Card({ title, action, children, className, id }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section className={cx("rounded-xl border border-line bg-surface", className)}>
+    <section id={id} className={cx("scroll-mt-20 rounded-xl border border-line bg-surface", className)}>
       {(title || action) && (
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <h2 className="text-sm font-semibold text-ink">{title}</h2>
