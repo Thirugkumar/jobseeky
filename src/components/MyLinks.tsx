@@ -61,14 +61,14 @@ export function MyLinks({ compact = false }: { compact?: boolean }) {
           </Link>
         </div>
       </div>
-      <ul className="flex flex-col gap-2">
+      <ul className="grid grid-cols-[max-content_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2">
         {links.map((l) => (
-          <li key={l.label} className="flex items-center gap-2">
-            <span className="w-20 shrink-0 text-xs text-ink-2">
+          <li key={l.label} className="contents">
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-xs text-ink-2">
               {l.label}
-              {l.primary && <span className="ml-1 rounded bg-primary px-1 py-px text-[10px] font-semibold text-on-primary">Primary</span>}
+              {l.primary && <span className="rounded bg-primary px-1 py-px text-[10px] font-semibold text-on-primary">Primary</span>}
             </span>
-            <a href={l.url} target="_blank" rel="noopener noreferrer" className={cx("min-w-0 flex-1 truncate text-sm hover:underline", l.primary ? "font-medium text-primary-ink" : "text-ink")}>
+            <a href={l.url} target="_blank" rel="noopener noreferrer" className={cx("min-w-0 truncate text-sm hover:underline", l.primary ? "font-medium text-primary-ink" : "text-ink")}>
               {pretty(l.url)}
             </a>
             <CopyButton text={l.url} label={l.label} />
