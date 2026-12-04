@@ -103,6 +103,28 @@ alter table public.settings add column if not exists linkedin_url  text;
 alter table public.settings add column if not exists github_url    text;
 ```
 
+### Push notifications and "never pause" (optional, free)
+
+JobSeeky can send you a **morning summary** (about 7 AM: today's and tomorrow's interviews, follow-ups due, deadlines) and a **reminder about 1 hour before each interview**.
+The same daily job also keeps the free Supabase database active, so it **never pauses**.
+
+1. **Database:** run [`supabase/updates/02-notifications.sql`](supabase/updates/02-notifications.sql) in the Supabase **SQL Editor**.
+2. **Supabase secret key:** Supabase → **Project Settings** → **API Keys** → **Secret keys** → copy the key (`sb_secret_...`).
+   ⚠️ Keep it secret: never put it in code, GitHub or chat.
+3. **Vercel → Settings → Environment Variables**, add (Production, Preview, Development):
+   - `SUPABASE_SECRET_KEY` = the secret key from step 2
+   - `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET` = copy these 3 lines from your `.env.local` file
+4. Push the code to GitHub (Vercel redeploys). Vercel then runs `/api/cron` once a day (see `vercel.json`).
+5. In the app: **Settings → Notifications → Turn on notifications on this device**. Do this on each device (laptop, phone).
+   On iPhone, first add JobSeeky to the Home Screen and open it from there.
+
+**Interview reminders 1 hour before (optional):** Vercel's free plan runs the job only once a day. For reminders before each
+interview, let the free site <https://cron-job.org> call this link every 15 minutes:
+
+```
+https://job-seeky.vercel.app/api/cron?key=YOUR_CRON_SECRET
+```
+
 ### Put it on your phone's home screen
 
 Open your Vercel link in Chrome on your phone, tap **⋮** and then **Add to Home screen**. It then opens like an app.

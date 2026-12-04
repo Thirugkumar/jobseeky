@@ -5,6 +5,7 @@ import { useData } from "@/components/DataProvider";
 import { Button, Card, Field, Notice, PageHeader, TextInput } from "@/components/ui";
 import { exportWorkbook, parseWorkbook, type ImportResult } from "@/lib/excel";
 import { PORTFOLIO_URL } from "@/lib/site";
+import { NotificationsCard } from "@/components/NotificationsCard";
 
 type Msg = { tone: "ok" | "error"; text: string } | null;
 
@@ -128,6 +129,8 @@ export default function SettingsPage() {
       <Card title="Goals">
         <GoalsForm key={`${settings.daily_target}-${settings.stale_days}`} onMessage={setMsg} />
       </Card>
+
+      <NotificationsCard />
 
       <Card title="My links">
         <LinksForm key={`${settings.portfolio_url}|${settings.linkedin_url}|${settings.github_url}`} onMessage={setMsg} />

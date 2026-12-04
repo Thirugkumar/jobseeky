@@ -48,6 +48,8 @@ export type Interview = {
   interviewer: string | null;
   result: string;
   notes: string | null;
+  /** Set by the server when the "starts soon" push was sent. */
+  reminder_sent_at?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -68,6 +70,10 @@ export type Settings = {
   portfolio_url: string | null;
   linkedin_url: string | null;
   github_url: string | null;
+  /** Notifications: your time zone, and which notifications you want. */
+  timezone: string;
+  notify_daily: boolean;
+  notify_interviews: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -76,6 +82,9 @@ export const DEFAULT_SETTINGS: Settings = {
   portfolio_url: PORTFOLIO_URL,
   linkedin_url: null,
   github_url: null,
+  timezone: "Asia/Colombo",
+  notify_daily: true,
+  notify_interviews: true,
 };
 
 /** Merge a settings row from the database with the defaults (empty values keep the default portfolio). */
@@ -86,6 +95,9 @@ export function normalizeSettings(row: Partial<Settings> | undefined): Settings 
     portfolio_url: row?.portfolio_url || DEFAULT_SETTINGS.portfolio_url,
     linkedin_url: row?.linkedin_url || null,
     github_url: row?.github_url || null,
+    timezone: row?.timezone || DEFAULT_SETTINGS.timezone,
+    notify_daily: row?.notify_daily ?? true,
+    notify_interviews: row?.notify_interviews ?? true,
   };
 }
 

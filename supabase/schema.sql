@@ -176,3 +176,29 @@ grant usage on schema public to authenticated;
 grant select, insert, update, delete
   on public.applications, public.interviews, public.daily_logs, public.settings
   to authenticated;
+
+-- ---------------------------------------------------------------
+-- Push notifications (same as supabase/updates/02-notifications.sql)
+-- ---------------------------------------------------------------
+create table if not exists public.push_subscriptions (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  endpoint    text not null unique,
+  p256dh      text not null,
+  auth        text not null,
+  device      text,
+  created_at  timestamptz not null default now()
+);
+alter table public.push_subscriptions enable row level security;
+drop policy if exists "own push subscriptions" on public.push_subscriptions;
+create policy "own push subscriptions" on public.push_subscriptions
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+grant select, insert, update, delete on public.push_subscriptions to authenticated;
+
+alter table public.settings add column if not exists timezone          text    not null default 'Asia/Colombo';
+alter table public.settings add column if not exists notify_daily      boolean not null default true;
+alter table public.settings add column if not exists notify_interviews boolean not null default true;
+alter table public.settings add column if not exists last_digest_date  date;
+alter table public.interviews add column if not exists reminder_sent_at timestamptz;

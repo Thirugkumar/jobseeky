@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "JobSeeky",
   description: "Track job applications, interviews and daily progress.",
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
 };
 
 export const viewport: Viewport = {

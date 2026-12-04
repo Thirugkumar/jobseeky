@@ -79,7 +79,12 @@ export function InterviewForm({
     setBusy(true);
     setError(null);
     try {
-      await saveInterview({ ...form, company: form.company.trim() }, existing?.id);
+      const input: InterviewInput = { ...form, company: form.company.trim() };
+      // Moved to another date/time? Allow the "starts soon" reminder to be sent again.
+      if (existing && "reminder_sent_at" in existing && (existing.interview_date !== form.interview_date || existing.interview_time !== form.interview_time)) {
+        input.reminder_sent_at = null;
+      }
+      await saveInterview(input, existing?.id);
       if (syncStatus && willUpgrade && linkedApp && impliedStatus) {
         await updateApplication(linkedApp.id, { status: impliedStatus });
       }
